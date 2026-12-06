@@ -1,7 +1,12 @@
 /**
- * Represents a character in the game.
+ * Parent class for every character in the game.
  *
- * Programmers will expand this class in later weeks.
+ * Week 3: This class is now the base of an inheritance hierarchy.
+ * Subclasses (Warrior, Hacker, Explorer) override performAction() and
+ * getSummary() so each character type behaves differently.
+ *
+ * Note: this class shares its name with java.lang.Character. Inside this
+ * project, "Character" always refers to this class.
  */
 public class Character {
 
@@ -29,7 +34,22 @@ public class Character {
         this.power = power;
     }
 
+    /**
+     * The character's role, shown in summaries. Subclasses override this.
+     */
+    public String getType() {
+        return "Character";
+    }
+
+    /**
+     * Performs the character's action. Subclasses override this with
+     * their own behavior (polymorphism).
+     */
+    public void performAction() {
+        System.out.println(name + " stands ready, waiting for orders.");
+    }
+
     public String getSummary() {
-        return "Character: " + name + " | Power: " + power;
+        return getType() + ": " + name + " | Power: " + power;
     }
 }

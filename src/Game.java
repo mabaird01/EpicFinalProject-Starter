@@ -4,10 +4,8 @@ import java.util.Scanner;
 /**
  * Controls the main game flow and menu system.
  *
- * Week 2 additions:
- * - ArrayList<Character> party stores characters created by the user
- * - ArrayList<Item> inventory stores items created by the user
- * - Menu options to add and view both collections
+ * Week 3: Added an ArrayList<Character> party that holds Warrior, Hacker,
+ * and Explorer objects, plus menu options to add, view, and act with them.
  */
 public class Game {
 
@@ -15,9 +13,8 @@ public class Game {
     private Player player;
     private boolean running;
 
-    // Week 2 collections
+    // Polymorphism: one list holds every kind of Character subclass.
     private ArrayList<Character> party;
-    private ArrayList<Item> inventory;
 
     /**
      * Constructs the game and prepares required resources.
@@ -26,7 +23,6 @@ public class Game {
         input = new Scanner(System.in);
         running = true;
         party = new ArrayList<>();
-        inventory = new ArrayList<>();
     }
 
     /**
@@ -56,15 +52,9 @@ public class Game {
                     viewCharacters();
                     break;
                 case 6:
-                    addItem();
+                    performCharacterAction();
                     break;
                 case 7:
-                    viewInventory();
-                    break;
-                case 8:
-                    runPlaceholderAction();
-                    break;
-                case 9:
                     exitGame();
                     break;
                 default:
@@ -86,10 +76,8 @@ public class Game {
         System.out.println("3. View Player");
         System.out.println("4. Add Character");
         System.out.println("5. View Characters");
-        System.out.println("6. Add Item");
-        System.out.println("7. View Inventory");
-        System.out.println("8. Start Placeholder Action");
-        System.out.println("9. Exit");
+        System.out.println("6. Perform Character Action");
+        System.out.println("7. Exit");
         System.out.println("================================");
     }
 
@@ -159,35 +147,49 @@ public class Game {
         System.out.println("Theme: " + (player.getGameMode() == null
                 ? "Not selected"
                 : player.getGameMode().getDisplayName()));
-        System.out.println("Party size: " + party.size());
-        System.out.println("Items carried: " + inventory.size());
     }
 
     /**
-     * Creates a Character from user input and stores it in the party list.
+     * Creates a Warrior, Hacker, or Explorer and adds it to the party.
+     * The new object is stored using a parent (Character) reference.
      */
     private void addCharacter() {
-        if (player == null) {
-            System.out.println("Create a player first before adding characters.");
+        System.out.println();
+        System.out.println("Choose a character type:");
+        System.out.println("1. Warrior");
+        System.out.println("2. Hacker");
+        System.out.println("3. Explorer");
+
+        int type = Utils.readInt(input, "Enter character type: ");
+
+        if (type < 1 || type > 3) {
+            System.out.println("Invalid character type.");
             return;
         }
 
         String name = Utils.readNonEmptyString(input, "Enter character name: ");
-        int power = Utils.readInt(input, "Enter character power (1-100): ");
 
-        if (power < 1 || power > 100) {
-            System.out.println("Power must be between 1 and 100. Character not added.");
-            return;
+        Character character;
+        switch (type) {
+            case 1:
+                character = new Warrior(name);
+                break;
+            case 2:
+                character = new Hacker(name);
+                break;
+            default:
+                character = new Explorer(name);
+                break;
         }
 
-        Character character = new Character(name, power);
         party.add(character);
-
-        System.out.println(name + " has joined your party!");
+        System.out.println(character.getType() + " " + character.getName()
+                + " joined the party!");
     }
 
     /**
-     * Displays every character stored in the party list.
+     * Displays every character in the party.
+     * getSummary() runs the correct subclass version (polymorphism).
      */
     private void viewCharacters() {
         if (party.isEmpty()) {
@@ -202,55 +204,31 @@ public class Game {
     }
 
     /**
-     * Creates an Item from user input and stores it in the inventory list.
+     * Lets the user pick one character (or the whole party) to act.
+     * performAction() runs each subclass's own behavior (polymorphism).
      */
-    private void addItem() {
-        if (player == null) {
-            System.out.println("Create a player first before adding items.");
+    private void performCharacterAction() {
+        if (party.isEmpty()) {
+            System.out.println("Your party is empty. Add a character first.");
             return;
         }
 
-        String name = Utils.readNonEmptyString(input, "Enter item name: ");
-        String type = Utils.readNonEmptyString(input, "Enter item type (Weapon, Tool, Artifact...): ");
-        int value = Utils.readInt(input, "Enter item value: ");
+        viewCharacters();
+        System.out.println("0. Entire party");
 
-        if (value < 0) {
-            System.out.println("Value cannot be negative. Item not added.");
-            return;
+        int choice = Utils.readInt(input, "Choose a character number: ");
+
+        if (choice == 0) {
+            Utils.printHeader("PARTY ACTION");
+            for (Character c : party) {
+                c.performAction();
+                System.out.println();
+            }
+        } else if (choice >= 1 && choice <= party.size()) {
+            party.get(choice - 1).performAction();
+        } else {
+            System.out.println("Invalid character number.");
         }
-
-        Item item = new Item(name, type, value);
-        inventory.add(item);
-
-        System.out.println(name + " was added to your inventory.");
-    }
-
-    /**
-     * Displays every item stored in the inventory list.
-     */
-    private void viewInventory() {
-        if (inventory.isEmpty()) {
-            System.out.println("Your inventory is empty. Add an item first.");
-            return;
-        }
-
-        Utils.printHeader("INVENTORY");
-        for (int i = 0; i < inventory.size(); i++) {
-            System.out.println((i + 1) + ". " + inventory.get(i).getSummary());
-        }
-    }
-
-    /**
-     * Placeholder method students can replace with real features later.
-     */
-    private void runPlaceholderAction() {
-        if (player == null) {
-            System.out.println("Create a player first.");
-            return;
-        }
-
-        System.out.println(player.getName() + " is getting ready for future missions...");
-        System.out.println("This is a placeholder for later gameplay features.");
     }
 
     /**
