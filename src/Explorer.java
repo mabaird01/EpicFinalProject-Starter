@@ -1,5 +1,6 @@
 /**
  * A scout who searches unknown places for valuable discoveries.
+ * Explorers improve mission success odds by 5%.
  */
 public class Explorer extends Character {
 
@@ -19,14 +20,17 @@ public class Explorer extends Character {
         return artifactsFound;
     }
 
-    /**
-     * Explorer-only ability: searches for an artifact.
-     */
+    /** Explorer-only ability: searches for an artifact. */
     public void findArtifact() {
         String artifact = ARTIFACTS[artifactsFound % ARTIFACTS.length];
         artifactsFound++;
         System.out.println(getName() + " explores the unknown and discovers: " + artifact + "!");
         System.out.println("Artifacts found so far: " + artifactsFound + ".");
+    }
+
+    @Override
+    public int getSuccessBonus() {
+        return 5;
     }
 
     @Override

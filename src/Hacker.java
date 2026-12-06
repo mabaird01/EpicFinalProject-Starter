@@ -1,5 +1,6 @@
 /**
  * A tech specialist that breaks into systems instead of fighting.
+ * Hackers improve mission success odds by 10%.
  */
 public class Hacker extends Character {
 
@@ -14,13 +15,16 @@ public class Hacker extends Character {
         return systemsHacked;
     }
 
-    /**
-     * Hacker-only ability: breaks into a system.
-     */
+    /** Hacker-only ability: breaks into a system. */
     public void hackSystem() {
         systemsHacked++;
         System.out.println(getName() + " bypasses the firewall and hacks into the mainframe!");
         System.out.println("Systems hacked so far: " + systemsHacked + ".");
+    }
+
+    @Override
+    public int getSuccessBonus() {
+        return 10;
     }
 
     @Override

@@ -1,243 +1,174 @@
-# Java EPIC Final Project Starter
+# Java EPIC Final Project
 
-Welcome to the **Java EPIC Final Project**.
+A multi-class, console-based Java game. Create a player, build a party of characters, and send them on missions to earn XP, credits, and score.
 
-In this project you will build a multi-class Java application over several weeks while using **GitHub to track your development progress**.
-
-This repository includes starter code, project structure, and workflow guidance to help you build your final program step-by-step.
+**Current status:** Week 4 complete (inheritance, polymorphism, and a working mission system).
 
 ---
 
-# Project Goal
+## Quick Start
 
-Create a **multi-class Java console application** such as:
-
-• a game  
-• a simulator  
-• an interactive system  
-
-Your project should grow each week as you apply new Java concepts from the course.
-
-The goal is not to build everything at once, but to **develop your program incrementally**.
+1. Clone the repository:
+   ```
+   git clone https://github.com/mabaird01/EpicFinalProject-Starter.git
+   ```
+2. Open the project in **Eclipse** (see `docs/github-first-time-setup.md`).
+3. Run `Main.java` (right-click → **Run As → Java Application**).
+4. The game runs in the Eclipse console.
 
 ---
 
-# Current Progress
+## How to Play
 
-**Latest completed milestone:** Week 2 – Core Actions (`week2-core-actions`)
+1. **Create a Player** (option 1). You start with 50 credits.
+2. **Add one or more characters** (option 4): Warrior, Hacker, or Explorer.
+3. **Start a mission** (option 7): pick a mission and a character to send.
+4. Review the results: health, XP, credits, and score update after every mission.
+5. **Rest** injured characters (option 8) for 20 credits, then keep going.
+6. Check **View Progress** (option 9) at any time for a full report.
 
-### Features implemented so far
-
-- Main menu loop with safe input handling
-- Player creation
-- Theme selection using the `GameMode` enum
-- View player info (name, level, theme, party size, items carried)
-- **Add and view characters** stored in an `ArrayList<Character>`
-- **Add and view items** stored in an `ArrayList<Item>`
-
-### Current main menu
+### Main Menu
 
 ```
 ========== MAIN MENU ==========
-1. Create Player
-2. Choose Game Theme
-3. View Player
-4. Add Character
-5. View Characters
-6. Add Item
-7. View Inventory
-8. Start Placeholder Action
-9. Exit
+1.  Create Player
+2.  Choose Game Theme
+3.  View Player
+4.  Add Character
+5.  View Characters
+6.  Perform Character Action
+7.  Start Mission
+8.  Rest Character (20 credits)
+9.  View Progress
+10. Exit
 ================================
 ```
 
-### Classes
+---
 
-| Class | Purpose |
-|------|------|
-| `Main` | Entry point; creates a `Game` and starts it |
-| `Game` | Main menu, game loop, and the `party` and `inventory` collections |
-| `Player` | Stores the player's name, level, and selected theme |
-| `GameMode` | Enum of available themes |
-| `Character` | A party member with a name and power |
-| `Item` | An inventory item with a name, type, and value (new in Week 2) |
-| `Mission` | Starter class for missions (to be used in later weeks) |
-| `Utils` | Helper methods for headers and safe input |
+## Game Systems
 
-### Coming next
+### Character Types
 
-- **Week 3:** Subclasses of `Character` (inheritance and polymorphism)
-- **Week 4:** Game logic and state changes
-- **Week 5:** Final build and polish
+| Type | Base Power | Special Ability | Passive Bonus |
+|------|-----------|-----------------|---------------|
+| Warrior | 10 | `specialAttack()` builds rage | Takes 25% less damage |
+| Hacker | 7 | `hackSystem()` counts systems hacked | +10% mission success chance |
+| Explorer | 8 | `findArtifact()` discovers artifacts | +5% mission success chance |
+
+All characters start at level 1 with 100 HP.
+
+### Missions
+
+| Mission | Difficulty | Reward |
+|---------|-----------|--------|
+| Scout the Outskirts | 1 | 40 XP, 30 credits |
+| Retrieve the Lost Cache | 2 | 70 XP, 60 credits |
+| Assault the Stronghold | 3 | 120 XP, 100 credits |
+
+**Success chance** = 60% + character power + (level × 3) + subclass bonus − (difficulty × 10), limited to between 10% and 95%.
+
+- **Victory:** small amount of damage, full XP and credit rewards, score increases.
+- **Failure:** larger damage, and only 25% of the XP as a consolation.
+- A character at 0 HP is **knocked out** and cannot go on missions until rested.
+- Missions can be replayed, and each mission tracks how many times it has been completed.
+
+### Leveling Up
+
+A character levels up when their XP reaches `level × 100`. Each level gives:
+
+- +1 power
+- +10 max health
+- a full heal
 
 ---
 
-# Quick Start
+## Project Structure
 
-Follow these steps to begin your project:
-
-1. **Fork this repository** to your own GitHub account.
-2. **Clone your fork** to your computer.
-3. Open the project in **Eclipse**.
-4. Run `Main.java` to confirm the starter code works.
-5. Create your **Week 1 branch**.
-6. Begin implementing your weekly deliverables.
-
----
-# Weekly Instructions
-
-[Week 1 - Deliverable Instructions](docs/week1-deliverables.md)
-
-[Week 2 - Deliverable Instructions](docs/week2-deliverables.md)
-
-[Week 3 - Deliverable Instructions](docs/week3-deliverables.md)
-
-[Week 4 - Deliverable Instructions](docs/week4-deliverables.md)
-
-[Week 5 - Deliverable Instructions](docs/week5-final-build.md)
-
----
-
-# Weekly Workflow
-
-Each week you will:
-
-1. Create a new **branch**
-2. Develop your project features
-3. Commit your work
-4. Push your changes to GitHub
-5. Submit your branch in Canvas
-
-This workflow allows your instructor to:
-
-• see your development progress  
-• review your code changes  
-• track how your project evolves  
-
----
-
-# Weekly Branch Names
-
-Use the following branch names for each deliverable:
 ```
-week1-structure
-week2-core-actions
-week3-collections
-week4-game-logic
-final-build
+src/
+├── Main.java        Entry point
+├── Game.java        Game loop, menu, and mission logic
+├── Player.java      Player name, theme, score, credits
+├── GameMode.java    Enum of available themes
+├── Character.java   Parent class (health, XP, level)
+├── Warrior.java     Subclass of Character
+├── Hacker.java      Subclass of Character
+├── Explorer.java    Subclass of Character
+├── Mission.java     Mission data, difficulty, and rewards
+└── Utils.java       Input validation and console helpers
+docs/                Project documentation
+screenshots/         Proof of progress
 ```
 
-Do **not work directly in the `main` branch** until the final submission.
+### Class Hierarchy
 
----
-
-# Weekly Development Process
-
-Detailed instructions for the GitHub workflow are located here:
-```docs/github-survival-guide.md```
-
-This guide walks you through:
-
-• forking  
-• cloning  
-• creating branches  
-• committing code  
-• pushing to GitHub  
-
----
-
-# Important Starter Code Notes
-
-You may **add new classes and methods as needed**, but you should NOT:
-
-- remove `Main.java`
-- remove `Game.java`
-- rename existing starter files
-- delete the starter structure
-
-Your job is to **extend the system**, not rebuild it.
-
----
-
-# Submit Your Deliverable in Canvas
-
-Your Canvas submission must include:
-
-- GitHub repository link 
-  - Screenshots of the program running should be available in the screenshots folder
-  - Please name the screenshots appropriately
-    
-- Branch name used for the deliverable  
-- Short description of your progress  
-
-Example submission:
 ```
-Repository:
-https://github.com/yourusername/java-final-project
-
-Branch:
-week2-core-actions
-
-Description:
-Added Item class.
-Stored characters and items in ArrayLists.
-Added menu options to add and view them.
-Program compiles and runs.
+Character
+ ├ Warrior
+ ├ Hacker
+ └ Explorer
 ```
 
 ---
 
-# Commit Expectations
+## Java Concepts Demonstrated
 
-Your repository should show **consistent progress throughout the week**.
-
-Minimum commits per week:
-```**3 commits**```
-
-Example commit history:
-- Added Item class
-- Added party and inventory ArrayLists
-- Added menu options to add and view characters and items
-
-Avoid committing everything at the last minute.
-
-GitHub should show the **development process**, not just the final result.
+- **Encapsulation:** private fields with getters and setters in every class
+- **Inheritance:** `Warrior`, `Hacker`, and `Explorer` extend `Character`
+- **Method overriding:** `performAction()`, `getType()`, `getSummary()`, `getSuccessBonus()`, and `takeDamage()` (Warrior)
+- **Polymorphism:** subclass objects are stored in one `ArrayList<Character>`, and the correct behavior runs when `performAction()` or `getSummary()` is called
+- **Collections:** `ArrayList<Character>` for the party and `ArrayList<Mission>` for missions
+- **Enums:** `GameMode` themes
+- **Input validation:** `Utils.readInt()` and `Utils.readNonEmptyString()`, plus range checks on every menu selection
+- **Randomness:** `java.util.Random` decides mission outcomes and damage
 
 ---
 
-# Recommended Folder Structure
+## Development Progress
+
+| Week | Focus | Branch | Status |
+|------|-------|--------|--------|
+| 1 | Program structure | `week1-structure` | Complete |
+| 2 | Core classes | `week2-core-actions` | Complete |
+| 3 | Inheritance and polymorphism | `week3-collections` | Complete |
+| 4 | Game logic and state | `week4-game-logic` | Complete |
+| 5 | Final build | `final-build` | Upcoming |
+
+### Week 3 Highlights
+- Added `Warrior`, `Hacker`, and `Explorer` subclasses
+- Stored all character types in one `ArrayList<Character>`
+- Added menu options to add, view, and act with characters
+
+### Week 4 Highlights
+- Added health, XP, and leveling to characters
+- Built the mission system with random outcomes
+- Added score and credits to the player
+- Added resting, a progress report, and stronger input validation
+
+---
+
+## Notes
+
+- `Character` shares its name with `java.lang.Character`. Inside this project, `Character` always means our own class.
+- Do not work directly on `main` until the final submission. Use one branch per week.
+
+---
+
+## Git Workflow
+
 ```
-src/ → Java source files
-docs/ → design notes and reflections
-screenshots/ → screenshots of your progress
+git checkout -b week4-game-logic
+git add .
+git commit -m "Describe what you changed"
+git push origin week4-game-logic
 ```
 
----
-
-# Running the Program
-
-To run the project:
-
-1. Open the project in Eclipse
-2. Locate `Main.java`
-3. Run the program
-
-The application should launch in the console.
+Full instructions are in `docs/github-survival-guide.md`.
 
 ---
 
-# Final Submission
+## Author
 
-Your final submission must include:
-
-- Completed project in the `main` branch  
-- Final screenshot or demo in the screenshots folder
-- All required project features implemented  
-
----
-
-
-
-Build your project step-by-step, test frequently, and commit your progress regularly.
-
-Good luck and have fun building your EPIC project.
+Michael Baird
+Java Programming Course: Final Project
