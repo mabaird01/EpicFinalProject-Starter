@@ -1,193 +1,193 @@
-# Java EPIC Final Project Starter
+# The Library of Three Worlds
+### Java EPIC Final Project
 
-Welcome to the **Java EPIC Final Project**.
+A multi-class Java console adventure game. The player enters an ancient library, chooses one of three magical books, and is transported into a different world. Each world has its own creatures, companions, and challenges.
 
-In this project you will build a multi-class Java application over several weeks while using **GitHub to track your development progress**.
-
-This repository includes starter code, project structure, and workflow guidance to help you build your final program step-by-step.
-
----
-
-# Project Goal
-
-Create a **multi-class Java console application** such as:
-
-• a game  
-• a simulator  
-• an interactive system  
-
-Your project should grow each week as you apply new Java concepts from the course.
-
-The goal is not to build everything at once, but to **develop your program incrementally**.
+The project demonstrates classes, encapsulation, inheritance, polymorphism, `ArrayList` collections, game state changes, and input validation.
 
 ---
 
-# Quick Start
+## Quick Start
 
-Follow these steps to begin your project:
-
-1. **Fork this repository** to your own GitHub account.
-2. **Clone your fork** to your computer.
+1. **Fork** this repository to your GitHub account.
+2. **Clone** your fork to your computer.
 3. Open the project in **Eclipse**.
-4. Run `Main.java` to confirm the starter code works.
-5. Create your **Week 1 branch**.
-6. Begin implementing your weekly deliverables.
-
----
-# Weekly Instructions
-
-[Week 1 - Deliverable Instructions](docs/week1-deliverables.md)
-
-[Week 2 - Deliverable Instructions](docs/week2-deliverables.md)
-
-[Week 3 - Deliverable Instructions](docs/week3-deliverables.md)
-
-[Week 4 - Deliverable Instructions](docs/week4-deliverables.md)
-
-[Week 5 - Deliverable Instructions](docs/final-build.md)
+4. Run `Main.java`.
+5. Follow the menu in the console.
 
 ---
 
-# Weekly Workflow
+## Game Story
 
-Each week you will:
+You step inside an ancient library hidden deep within an enchanted kingdom. Three books glow on a pedestal. An old librarian explains that each book contains a different world waiting to be explored.
 
-1. Create a new **branch**
-2. Develop your project features
-3. Commit your work
-4. Push your changes to GitHub
-5. Submit your branch in Canvas
+| Book | Adventure | Challenge |
+|------|-----------|-----------|
+| 1 | The Forest of Forgotten Creatures | Win over a wolf, an elf, and a dragon by choosing the right approach |
+| 2 | The Lost Kingdom | Recruit companions, clear obstacles, and defeat the Shadow Lord |
+| 3 | The Mystery of the Hidden Sea | Help a shark, a mermaid, and a turtle to restore balance to the ocean |
 
-This workflow allows your instructor to:
-
-• see your development progress  
-• review your code changes  
-• track how your project evolves  
+Complete all three books to master the library.
 
 ---
 
-# Weekly Branch Names
+## How to Play
 
-Use the following branch names for each deliverable:
+Main menu:
+
 ```
-week1-structure
-week2-core-actions
-week3-collections
-week4-game-logic
-final-build
+========== MAIN MENU ==========
+1. Create Player
+2. View Player
+3. Recruit Companion
+4. View Party
+5. Enter the Library
+6. View Progress
+7. Exit
+================================
 ```
 
-Do **not work directly in the `main` branch** until the final submission.
+**Suggested first run:**
+
+1. Create a player (option 1).
+2. Recruit a Warrior, a Wizard, and an Archer (option 3, three times).
+3. Enter the library (option 5) and choose a book.
+
+**Forest and Sea adventures:** Each creature responds to one approach: *Speak calmly*, *Show strength*, or *Offer help*. Read the creature's description for a hint. A wrong choice costs health. You can also ask a companion for help.
+
+**Lost Kingdom adventure:** Each obstacle needs a specific companion role (Warrior, Wizard, or Archer). Sending the wrong one costs health. The Shadow Lord requires enough total party power, so recruit a full team.
+
+**Leveling:** Earn XP and score by completing encounters. You level up every `level × 100` XP, which restores your health. If your health reaches 0, the librarian carries you back and restores some health.
 
 ---
 
-# Weekly Development Process
+## Class Structure
 
-Detailed instructions for the GitHub workflow are located here:
-```docs/github-survival-guide.md```
+```
+Character                 (companions)
+ ├ Warrior
+ ├ Wizard
+ └ Archer
 
-This guide walks you through:
+Creature                  (forest creatures)
+ ├ Wolf
+ ├ Dragon
+ ├ Elf
+ └ SeaCreature            (underwater creatures)
+     ├ Shark
+     ├ Mermaid
+     └ Turtle
 
-• forking  
-• cloning  
-• creating branches  
-• committing code  
-• pushing to GitHub  
+Adventure                 (the three books)
+ ├ ForestAdventure
+ ├ KingdomAdventure
+ └ SeaAdventure
+```
+
+Supporting classes:
+
+| Class | Purpose |
+|-------|---------|
+| `Main` | Entry point of the program |
+| `Game` | Main menu, game loop, and the library hub |
+| `Player` | Name, level, health, XP, score, and the party list |
+| `Mission` | Tracks whether each adventure is completed |
+| `Utils` | Input validation and console helpers |
 
 ---
 
-# Important Starter Code Notes
+## Java Concepts Demonstrated
 
-You may **add new classes and methods as needed**, but you should NOT:
-
-- remove `Main.java`
-- remove `Game.java`
-- rename existing starter files
-- delete the starter structure
-
-Your job is to **extend the system**, not rebuild it.
+| Concept | Where it appears |
+|---------|------------------|
+| Classes and objects | `Player`, `Mission`, `Character`, `Creature`, `Adventure` |
+| Encapsulation | Private fields with getters/setters in every class |
+| Inheritance | `Warrior`/`Wizard`/`Archer` extend `Character`; `Wolf`/`Dragon`/`Elf` extend `Creature`; `Shark`/`Mermaid`/`Turtle` extend `SeaCreature`, which extends `Creature` |
+| Method overriding | `performAction()`, `getRole()`, `interact()`, `getPreferredApproach()`, `startAdventure()` |
+| Polymorphism | `ArrayList<Character>` party, `ArrayList<Creature>` encounters, `ArrayList<Adventure>` books |
+| Collections | `ArrayList` for the party, adventures, and creatures |
+| Game state | Health, XP, level, score, mission completion |
+| Input validation | `Utils.readInt()`, `readIntInRange()`, `readNonEmptyString()` |
 
 ---
 
-# Submit Your Deliverable in Canvas
+## Repository Structure
 
-Your Canvas submission must include:
+```
+src/           Java source files
+docs/          project documentation and instructions
+screenshots/   proof of progress
+```
 
-- GitHub repository link 
-  - Screenshots of the program running should be available in the screenshots folder
-  - Please name the screenshots appropriately
-    
-- Branch name used for the deliverable  
-- Short description of your progress  
+---
 
-Example submission:
+## Weekly Branches
+
+| Week | Focus | Branch |
+|------|-------|--------|
+| Week 1 | Program Structure | `week1-structure` |
+| Week 2 | Core Classes | `week2-core-actions` |
+| Week 3 | Inheritance and Polymorphism | `week3-collections` |
+| Week 4 | Game Logic | `week4-game-logic` |
+| Week 5 | Final Build | `week5-final-build` |
+
+Do **not** work directly in `main` until the final merge. Use the branch name your instructor gives for the final week.
+
+---
+
+## Weekly Instructions
+
+- [Week 1 - Deliverable Instructions](docs/week1-deliverables.md)
+- [Week 2 - Deliverable Instructions](docs/week2-deliverables.md)
+- [Week 3 - Deliverable Instructions](docs/week3-deliverables.md)
+- [Week 4 - Deliverable Instructions](docs/week4-deliverables.md)
+- [Week 5 - Final Build Instructions](docs/week5-final-build.md)
+
+GitHub workflow help: [docs/github-survival-guide.md](docs/github-survival-guide.md)
+
+---
+
+## Final Submission Checklist
+
+- [ ] Program compiles and runs from `Main.java` without crashing
+- [ ] Main menu, player creation, and companion recruiting work
+- [ ] Multiple character types stored in an `ArrayList<Character>`
+- [ ] Subclass behavior works (polymorphism)
+- [ ] Adventures update game state (health, XP, score, missions)
+- [ ] Input validation prevents crashes
+- [ ] Screenshot saved as `screenshots/final-project.png`
+- [ ] At least 3 meaningful commits this week
+- [ ] Final code merged into `main`
+- [ ] `final-reflection-template.md` completed
+
+### Canvas Submission
+
 ```
 Repository:
-https://github.com/yourusername/java-final-project
+https://github.com/yourusername/java-epic-final-project
 
 Branch:
-week1-structure
+week5-final-build
 
 Description:
-Created main menu and game loop.
-Added GameMode class.
-Program compiles and runs.
+Built The Library of Three Worlds, a three-adventure console game.
+Added Character, Creature, and Adventure class hierarchies.
+Game uses ArrayLists, polymorphism, and input validation.
 ```
 
 ---
 
-# Commit Expectations
+## Commit Expectations
 
-Your repository should show **consistent progress throughout the week**.
+Make at least **3 meaningful commits** per week. Good commit messages explain what changed (see `docs/commit-guide.md`).
 
-Minimum commits per week:
-```**3 commits**```
-
-Example commit history:
-- Created project structure
-- Added Player class
-- Implemented game loop
-
-
-Avoid committing everything at the last minute.
-
-GitHub should show the **development process**, not just the final result.
+Example:
+- Added Creature hierarchy with Wolf, Dragon, and Elf
+- Implemented KingdomAdventure obstacles using companion roles
+- Added input range validation to Utils
 
 ---
 
-# Recommended Folder Structure
-```
-src/ → Java source files
-docs/ → design notes and reflections
-screenshots/ → screenshots of your progress
-```
+## Starter Code Notes
 
----
-
-# Running the Program
-
-To run the project:
-
-1. Open the project in Eclipse
-2. Locate `Main.java`
-3. Run the program
-
-The application should launch in the console.
-
----
-
-# Final Submission
-
-Your final submission must include:
-
-- Completed project in the `main` branch  
-- Final screenshot or demo in the screenshots folder
-- All required project features implemented  
-
----
-
-
-
-Build your project step-by-step, test frequently, and commit your progress regularly.
-
-Good luck and have fun building your EPIC project.
+Do **not** remove `Main.java` or `Game.java`, rename starter files, or delete the starter structure. The project extends the starter code rather than replacing it.

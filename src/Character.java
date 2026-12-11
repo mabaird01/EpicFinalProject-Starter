@@ -1,7 +1,6 @@
 /**
- * Represents a character in the game.
- *
- * Programmers will expand this class in later weeks.
+ * Parent class for all companions the player can recruit.
+ * Subclasses (Warrior, Wizard, Archer) override getRole() and performAction().
  */
 public class Character {
 
@@ -13,23 +12,22 @@ public class Character {
         this.power = power;
     }
 
-    public String getName() {
-        return name;
+    public String getName() { return name; }
+    public int getPower() { return power; }
+    public void setName(String name) { this.name = name; }
+    public void setPower(int power) { this.power = power; }
+
+    /** The role used to match companions to obstacles. Overridden by subclasses. */
+    public String getRole() {
+        return "Adventurer";
     }
 
-    public int getPower() {
-        return power;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setPower(int power) {
-        this.power = power;
+    /** Polymorphic action. Each subclass provides its own behavior. */
+    public String performAction() {
+        return name + " takes a brave step forward.";
     }
 
     public String getSummary() {
-        return "Character: " + name + " | Power: " + power;
+        return "[" + getRole() + "] " + name + " | Power: " + power;
     }
 }

@@ -1,49 +1,76 @@
+import java.util.ArrayList;
+
 /**
  * Represents the player in the game.
- *
- * Student Notes:
- * - You will expand this class over time.
- * - Add more fields later such as health, score, inventory, gold, energy, or rank.
- * - Keep fields private and use getters/setters where appropriate.
+ * Tracks health, XP, score, level, and the party of companions.
  */
 public class Player {
 
     private String name;
     private int level;
-    private GameMode gameMode;
+    private int health;
+    private int maxHealth;
+    private int xp;
+    private int score;
+    private ArrayList<Character> party;
 
-    /**
-     * Creates a player with a name and default starting values.
-     *
-     * @param name the player's name
-     */
     public Player(String name) {
         this.name = name;
         this.level = 1;
-        this.gameMode = null;
+        this.maxHealth = 100;
+        this.health = maxHealth;
+        this.xp = 0;
+        this.score = 0;
+        this.party = new ArrayList<>();
     }
 
-    public String getName() {
-        return name;
+    public String getName() { return name; }
+    public int getLevel() { return level; }
+    public int getHealth() { return health; }
+    public int getMaxHealth() { return maxHealth; }
+    public int getXp() { return xp; }
+    public int getScore() { return score; }
+    public ArrayList<Character> getParty() { return party; }
+
+    public void setName(String name) { this.name = name; }
+    public void setLevel(int level) { this.level = level; }
+
+    public boolean isAlive() { return health > 0; }
+
+    public void takeDamage(int amount) {
+        health = Math.max(0, health - amount);
     }
 
-    public int getLevel() {
-        return level;
+    public void addScore(int points) {
+        score += points;
     }
 
-    public GameMode getGameMode() {
-        return gameMode;
+    /** Adds XP and levels up every (level * 100) XP. */
+    public void addXp(int amount) {
+        xp += amount;
+        while (xp >= level * 100) {
+            xp -= level * 100;
+            level++;
+            maxHealth += 10;
+            health = maxHealth;
+            System.out.println("*** LEVEL UP! You are now level " + level + ". Health restored. ***");
+        }
     }
 
-    public void setName(String name) {
-        this.name = name;
+    /** Called after defeat: restores at least half of max health. */
+    public void restoreAfterDefeat() {
+        health = Math.max(health, maxHealth / 2);
     }
 
-    public void setLevel(int level) {
-        this.level = level;
+    public void addPartyMember(Character member) {
+        party.add(member);
     }
 
-    public void setGameMode(GameMode gameMode) {
-        this.gameMode = gameMode;
+    public int getTotalPartyPower() {
+        int total = 0;
+        for (Character c : party) {
+            total += c.getPower();
+        }
+        return total;
     }
 }
