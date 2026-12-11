@@ -1,89 +1,76 @@
+import java.util.ArrayList;
+
 /**
  * Represents the player in the game.
- *
- * Week 4: the player now tracks score, credits, and missions completed.
+ * Tracks health, XP, score, level, and the party of companions.
  */
 public class Player {
 
     private String name;
     private int level;
-    private GameMode gameMode;
+    private int health;
+    private int maxHealth;
+    private int xp;
     private int score;
-    private int credits;
-    private int missionsCompleted;
+    private ArrayList<Character> party;
 
-    /**
-     * Creates a player with a name and default starting values.
-     *
-     * @param name the player's name
-     */
     public Player(String name) {
         this.name = name;
         this.level = 1;
-        this.gameMode = null;
+        this.maxHealth = 100;
+        this.health = maxHealth;
+        this.xp = 0;
         this.score = 0;
-        this.credits = 50;
-        this.missionsCompleted = 0;
+        this.party = new ArrayList<>();
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
+    public int getLevel() { return level; }
+    public int getHealth() { return health; }
+    public int getMaxHealth() { return maxHealth; }
+    public int getXp() { return xp; }
+    public int getScore() { return score; }
+    public ArrayList<Character> getParty() { return party; }
 
-    public int getLevel() {
-        return level;
-    }
+    public void setName(String name) { this.name = name; }
+    public void setLevel(int level) { this.level = level; }
 
-    public GameMode getGameMode() {
-        return gameMode;
-    }
+    public boolean isAlive() { return health > 0; }
 
-    public int getScore() {
-        return score;
-    }
-
-    public int getCredits() {
-        return credits;
-    }
-
-    public int getMissionsCompleted() {
-        return missionsCompleted;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setLevel(int level) {
-        this.level = level;
-    }
-
-    public void setGameMode(GameMode gameMode) {
-        this.gameMode = gameMode;
+    public void takeDamage(int amount) {
+        health = Math.max(0, health - amount);
     }
 
     public void addScore(int points) {
         score += points;
     }
 
-    public void addCredits(int amount) {
-        credits += amount;
-    }
-
-    /**
-     * Spends credits if the player can afford it.
-     *
-     * @return true if the purchase succeeded
-     */
-    public boolean spendCredits(int amount) {
-        if (amount > credits) {
-            return false;
+    /** Adds XP and levels up every (level * 100) XP. */
+    public void addXp(int amount) {
+        xp += amount;
+        while (xp >= level * 100) {
+            xp -= level * 100;
+            level++;
+            maxHealth += 10;
+            health = maxHealth;
+            System.out.println("*** LEVEL UP! You are now level " + level + ". Health restored. ***");
         }
-        credits -= amount;
-        return true;
     }
 
-    public void recordMissionSuccess() {
-        missionsCompleted++;
+    /** Called after defeat: restores at least half of max health. */
+    public void restoreAfterDefeat() {
+        health = Math.max(health, maxHealth / 2);
+    }
+
+    public void addPartyMember(Character member) {
+        party.add(member);
+    }
+
+    public int getTotalPartyPower() {
+        int total = 0;
+        for (Character c : party) {
+            total += c.getPower();
+        }
+        return total;
     }
 }

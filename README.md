@@ -1,174 +1,193 @@
-# Java EPIC Final Project
+# The Library of Three Worlds
+### Java EPIC Final Project
 
-A multi-class, console-based Java game. Create a player, build a party of characters, and send them on missions to earn XP, credits, and score.
+A multi-class Java console adventure game. The player enters an ancient library, chooses one of three magical books, and is transported into a different world. Each world has its own creatures, companions, and challenges.
 
-**Current status:** Week 4 complete (inheritance, polymorphism, and a working mission system).
+The project demonstrates classes, encapsulation, inheritance, polymorphism, `ArrayList` collections, game state changes, and input validation.
 
 ---
 
 ## Quick Start
 
-1. Clone the repository:
-   ```
-   git clone https://github.com/mabaird01/EpicFinalProject-Starter.git
-   ```
-2. Open the project in **Eclipse** (see `docs/github-first-time-setup.md`).
-3. Run `Main.java` (right-click → **Run As → Java Application**).
-4. The game runs in the Eclipse console.
+1. **Fork** this repository to your GitHub account.
+2. **Clone** your fork to your computer.
+3. Open the project in **Eclipse**.
+4. Run `Main.java`.
+5. Follow the menu in the console.
+
+---
+
+## Game Story
+
+You step inside an ancient library hidden deep within an enchanted kingdom. Three books glow on a pedestal. An old librarian explains that each book contains a different world waiting to be explored.
+
+| Book | Adventure | Challenge |
+|------|-----------|-----------|
+| 1 | The Forest of Forgotten Creatures | Win over a wolf, an elf, and a dragon by choosing the right approach |
+| 2 | The Lost Kingdom | Recruit companions, clear obstacles, and defeat the Shadow Lord |
+| 3 | The Mystery of the Hidden Sea | Help a shark, a mermaid, and a turtle to restore balance to the ocean |
+
+Complete all three books to master the library.
 
 ---
 
 ## How to Play
 
-1. **Create a Player** (option 1). You start with 50 credits.
-2. **Add one or more characters** (option 4): Warrior, Hacker, or Explorer.
-3. **Start a mission** (option 7): pick a mission and a character to send.
-4. Review the results: health, XP, credits, and score update after every mission.
-5. **Rest** injured characters (option 8) for 20 credits, then keep going.
-6. Check **View Progress** (option 9) at any time for a full report.
-
-### Main Menu
+Main menu:
 
 ```
 ========== MAIN MENU ==========
-1.  Create Player
-2.  Choose Game Theme
-3.  View Player
-4.  Add Character
-5.  View Characters
-6.  Perform Character Action
-7.  Start Mission
-8.  Rest Character (20 credits)
-9.  View Progress
-10. Exit
+1. Create Player
+2. View Player
+3. Recruit Companion
+4. View Party
+5. Enter the Library
+6. View Progress
+7. Exit
 ================================
 ```
 
----
+**Suggested first run:**
 
-## Game Systems
+1. Create a player (option 1).
+2. Recruit a Warrior, a Wizard, and an Archer (option 3, three times).
+3. Enter the library (option 5) and choose a book.
 
-### Character Types
+**Forest and Sea adventures:** Each creature responds to one approach: *Speak calmly*, *Show strength*, or *Offer help*. Read the creature's description for a hint. A wrong choice costs health. You can also ask a companion for help.
 
-| Type | Base Power | Special Ability | Passive Bonus |
-|------|-----------|-----------------|---------------|
-| Warrior | 10 | `specialAttack()` builds rage | Takes 25% less damage |
-| Hacker | 7 | `hackSystem()` counts systems hacked | +10% mission success chance |
-| Explorer | 8 | `findArtifact()` discovers artifacts | +5% mission success chance |
+**Lost Kingdom adventure:** Each obstacle needs a specific companion role (Warrior, Wizard, or Archer). Sending the wrong one costs health. The Shadow Lord requires enough total party power, so recruit a full team.
 
-All characters start at level 1 with 100 HP.
-
-### Missions
-
-| Mission | Difficulty | Reward |
-|---------|-----------|--------|
-| Scout the Outskirts | 1 | 40 XP, 30 credits |
-| Retrieve the Lost Cache | 2 | 70 XP, 60 credits |
-| Assault the Stronghold | 3 | 120 XP, 100 credits |
-
-**Success chance** = 60% + character power + (level × 3) + subclass bonus − (difficulty × 10), limited to between 10% and 95%.
-
-- **Victory:** small amount of damage, full XP and credit rewards, score increases.
-- **Failure:** larger damage, and only 25% of the XP as a consolation.
-- A character at 0 HP is **knocked out** and cannot go on missions until rested.
-- Missions can be replayed, and each mission tracks how many times it has been completed.
-
-### Leveling Up
-
-A character levels up when their XP reaches `level × 100`. Each level gives:
-
-- +1 power
-- +10 max health
-- a full heal
+**Leveling:** Earn XP and score by completing encounters. You level up every `level × 100` XP, which restores your health. If your health reaches 0, the librarian carries you back and restores some health.
 
 ---
 
-## Project Structure
+## Class Structure
 
 ```
-src/
-├── Main.java        Entry point
-├── Game.java        Game loop, menu, and mission logic
-├── Player.java      Player name, theme, score, credits
-├── GameMode.java    Enum of available themes
-├── Character.java   Parent class (health, XP, level)
-├── Warrior.java     Subclass of Character
-├── Hacker.java      Subclass of Character
-├── Explorer.java    Subclass of Character
-├── Mission.java     Mission data, difficulty, and rewards
-└── Utils.java       Input validation and console helpers
-docs/                Project documentation
-screenshots/         Proof of progress
-```
-
-### Class Hierarchy
-
-```
-Character
+Character                 (companions)
  ├ Warrior
- ├ Hacker
- └ Explorer
+ ├ Wizard
+ └ Archer
+
+Creature                  (forest creatures)
+ ├ Wolf
+ ├ Dragon
+ ├ Elf
+ └ SeaCreature            (underwater creatures)
+     ├ Shark
+     ├ Mermaid
+     └ Turtle
+
+Adventure                 (the three books)
+ ├ ForestAdventure
+ ├ KingdomAdventure
+ └ SeaAdventure
 ```
+
+Supporting classes:
+
+| Class | Purpose |
+|-------|---------|
+| `Main` | Entry point of the program |
+| `Game` | Main menu, game loop, and the library hub |
+| `Player` | Name, level, health, XP, score, and the party list |
+| `Mission` | Tracks whether each adventure is completed |
+| `Utils` | Input validation and console helpers |
 
 ---
 
 ## Java Concepts Demonstrated
 
-- **Encapsulation:** private fields with getters and setters in every class
-- **Inheritance:** `Warrior`, `Hacker`, and `Explorer` extend `Character`
-- **Method overriding:** `performAction()`, `getType()`, `getSummary()`, `getSuccessBonus()`, and `takeDamage()` (Warrior)
-- **Polymorphism:** subclass objects are stored in one `ArrayList<Character>`, and the correct behavior runs when `performAction()` or `getSummary()` is called
-- **Collections:** `ArrayList<Character>` for the party and `ArrayList<Mission>` for missions
-- **Enums:** `GameMode` themes
-- **Input validation:** `Utils.readInt()` and `Utils.readNonEmptyString()`, plus range checks on every menu selection
-- **Randomness:** `java.util.Random` decides mission outcomes and damage
+| Concept | Where it appears |
+|---------|------------------|
+| Classes and objects | `Player`, `Mission`, `Character`, `Creature`, `Adventure` |
+| Encapsulation | Private fields with getters/setters in every class |
+| Inheritance | `Warrior`/`Wizard`/`Archer` extend `Character`; `Wolf`/`Dragon`/`Elf` extend `Creature`; `Shark`/`Mermaid`/`Turtle` extend `SeaCreature`, which extends `Creature` |
+| Method overriding | `performAction()`, `getRole()`, `interact()`, `getPreferredApproach()`, `startAdventure()` |
+| Polymorphism | `ArrayList<Character>` party, `ArrayList<Creature>` encounters, `ArrayList<Adventure>` books |
+| Collections | `ArrayList` for the party, adventures, and creatures |
+| Game state | Health, XP, level, score, mission completion |
+| Input validation | `Utils.readInt()`, `readIntInRange()`, `readNonEmptyString()` |
 
 ---
 
-## Development Progress
-
-| Week | Focus | Branch | Status |
-|------|-------|--------|--------|
-| 1 | Program structure | `week1-structure` | Complete |
-| 2 | Core classes | `week2-core-actions` | Complete |
-| 3 | Inheritance and polymorphism | `week3-collections` | Complete |
-| 4 | Game logic and state | `week4-game-logic` | Complete |
-| 5 | Final build | `final-build` | Upcoming |
-
-### Week 3 Highlights
-- Added `Warrior`, `Hacker`, and `Explorer` subclasses
-- Stored all character types in one `ArrayList<Character>`
-- Added menu options to add, view, and act with characters
-
-### Week 4 Highlights
-- Added health, XP, and leveling to characters
-- Built the mission system with random outcomes
-- Added score and credits to the player
-- Added resting, a progress report, and stronger input validation
-
----
-
-## Notes
-
-- `Character` shares its name with `java.lang.Character`. Inside this project, `Character` always means our own class.
-- Do not work directly on `main` until the final submission. Use one branch per week.
-
----
-
-## Git Workflow
+## Repository Structure
 
 ```
-git checkout -b week4-game-logic
-git add .
-git commit -m "Describe what you changed"
-git push origin week4-game-logic
+src/           Java source files
+docs/          project documentation and instructions
+screenshots/   proof of progress
 ```
-
-Full instructions are in `docs/github-survival-guide.md`.
 
 ---
 
-## Author
+## Weekly Branches
 
-Michael Baird
-Java Programming Course: Final Project
+| Week | Focus | Branch |
+|------|-------|--------|
+| Week 1 | Program Structure | `week1-structure` |
+| Week 2 | Core Classes | `week2-core-actions` |
+| Week 3 | Inheritance and Polymorphism | `week3-collections` |
+| Week 4 | Game Logic | `week4-game-logic` |
+| Week 5 | Final Build | `week5-final-build` |
+
+Do **not** work directly in `main` until the final merge. Use the branch name your instructor gives for the final week.
+
+---
+
+## Weekly Instructions
+
+- [Week 1 - Deliverable Instructions](docs/week1-deliverables.md)
+- [Week 2 - Deliverable Instructions](docs/week2-deliverables.md)
+- [Week 3 - Deliverable Instructions](docs/week3-deliverables.md)
+- [Week 4 - Deliverable Instructions](docs/week4-deliverables.md)
+- [Week 5 - Final Build Instructions](docs/week5-final-build.md)
+
+GitHub workflow help: [docs/github-survival-guide.md](docs/github-survival-guide.md)
+
+---
+
+## Final Submission Checklist
+
+- [ ] Program compiles and runs from `Main.java` without crashing
+- [ ] Main menu, player creation, and companion recruiting work
+- [ ] Multiple character types stored in an `ArrayList<Character>`
+- [ ] Subclass behavior works (polymorphism)
+- [ ] Adventures update game state (health, XP, score, missions)
+- [ ] Input validation prevents crashes
+- [ ] Screenshot saved as `screenshots/final-project.png`
+- [ ] At least 3 meaningful commits this week
+- [ ] Final code merged into `main`
+- [ ] `final-reflection-template.md` completed
+
+### Canvas Submission
+
+```
+Repository:
+https://github.com/yourusername/java-epic-final-project
+
+Branch:
+week5-final-build
+
+Description:
+Built The Library of Three Worlds, a three-adventure console game.
+Added Character, Creature, and Adventure class hierarchies.
+Game uses ArrayLists, polymorphism, and input validation.
+```
+
+---
+
+## Commit Expectations
+
+Make at least **3 meaningful commits** per week. Good commit messages explain what changed (see `docs/commit-guide.md`).
+
+Example:
+- Added Creature hierarchy with Wolf, Dragon, and Elf
+- Implemented KingdomAdventure obstacles using companion roles
+- Added input range validation to Utils
+
+---
+
+## Starter Code Notes
+
+Do **not** remove `Main.java` or `Game.java`, rename starter files, or delete the starter structure. The project extends the starter code rather than replacing it.
